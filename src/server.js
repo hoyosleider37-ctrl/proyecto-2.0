@@ -1,6 +1,6 @@
 const express = require('express');
 const tareasRoutes = require('./routes/tareas.routes');
-// const contactosRoutes = require('./routes/contactos.routes');
+const contactosRoutes = require('./routes/contactos.routes');
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/tareas', tareasRoutes);
-// app.use('/contactos', contactosRoutes);
+app.use('/contactos', contactosRoutes);
 
 // Cualquier ruta que no exista → 404 en JSON (va de ÚLTIMA)
 app.use((req, res) => {
