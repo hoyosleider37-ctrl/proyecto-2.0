@@ -1,0 +1,113 @@
+### Listar tareas
+GET http://localhost:3000/tareas
+
+### Una tarea
+GET http://localhost:3000/tareas/1
+
+### Tarea que no existe → 404
+GET http://localhost:3000/tareas/999
+
+### Crear tarea
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Estudiar códigos de estado HTTP"
+}
+
+### Crear tarea sin título → 400
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{}
+
+### POST sin body → 400, no 500
+POST http://localhost:3000/tareas
+
+### Marcar tarea como completada
+PUT http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "completada": true
+}
+
+### Actualizar tarea que no existe → 404
+PUT http://localhost:3000/tareas/999
+Content-Type: application/json
+
+{
+  "titulo": "Nada"
+}
+
+### Eliminar tarea → 204
+DELETE http://localhost:3000/tareas/2
+
+### Eliminar tarea que no existe → 404
+DELETE http://localhost:3000/tareas/999
+
+### Listar contactos
+GET http://localhost:3000/contactos
+
+### Un contacto
+GET http://localhost:3000/contactos/1
+
+### Contacto que no existe → 404
+GET http://localhost:3000/contactos/999
+
+### Crear contacto
+POST http://localhost:3000/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Sofía",
+  "apellido": "Torres",
+  "telefono": "3004445566",
+  "email": "sofia@correo.com",
+  "ciudad": "Cali"
+}
+
+### Crear contacto sin nombre → 400
+POST http://localhost:3000/contactos
+Content-Type: application/json
+
+{
+  "telefono": "3004445566"
+}
+
+### Crear contacto con teléfono inválido → 400
+POST http://localhost:3000/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Sofía",
+  "telefono": "12"
+}
+
+### Actualizar contacto
+PUT http://localhost:3000/contactos/1
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "telefono": "3001234567",
+  "ciudad": "Palmira"
+}
+
+### Actualizar contacto que no existe → 404
+PUT http://localhost:3000/contactos/999
+Content-Type: application/json
+
+{
+  "nombre": "Nadie",
+  "telefono": "3001234567"
+}
+
+### Eliminar contacto → 204
+DELETE http://localhost:3000/contactos/3
+
+### Eliminar contacto que no existe → 404
+DELETE http://localhost:3000/contactos/999
+
+### Ruta inexistente → 404 en JSON
+GET http://localhost:3000/no-existe
