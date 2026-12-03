@@ -26,7 +26,7 @@ app.get('/tareas', (req, res) => {
 
 // 2. Crear una nueva tarea (POST)
 app.post('/tareas', (req, res) => {
-  const { titulo } = req.body;
+  const { titulo } =  req.body ?? {};
   if (!titulo) {
     return res.status(400).json({ error: 'El título es obligatorio' });
   }
